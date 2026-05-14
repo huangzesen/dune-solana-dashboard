@@ -1,0 +1,143 @@
+{
+  "dashboard": {
+    "name": "Solana DeFi Pulse",
+    "slug": "solana-defi-pulse",
+    "description": "A complete overview of Solana DeFi: DEX volume, TVL, top tokens, NFT marketplace activity, and wallet growth. Built for the Dune Wizard Request Program.",
+    "tags": ["solana", "defi", "dex", "nft", "tvl"],
+    "parameters": [
+      { "name": "time_range", "type": "number", "default": 30, "description": "Days to look back for trend charts" },
+      { "name": "top_n",       "type": "number", "default": 25, "description": "How many tokens to show in the top-tokens table" }
+    ],
+    "layout": [
+      {
+        "row": 1,
+        "title": "Headline KPIs (last 24h)",
+        "widgets": [
+          { "type": "counter", "query": "11_kpi_headline_counters", "column": "dex_volume_24h",  "title": "DEX Volume 24h",   "format": "$0.00a", "width": 6, "height": 2 },
+          { "type": "counter", "query": "11_kpi_headline_counters", "column": "dex_traders_24h", "title": "DEX Traders 24h",  "format": "0,0",    "width": 6, "height": 2 },
+          { "type": "counter", "query": "11_kpi_headline_counters", "column": "nft_volume_24h",  "title": "NFT Volume 24h",   "format": "$0.00a", "width": 6, "height": 2 },
+          { "type": "counter", "query": "11_kpi_headline_counters", "column": "tvl_now",         "title": "Solana TVL",       "format": "$0.00a", "width": 6, "height": 2 }
+        ]
+      },
+      {
+        "row": 2,
+        "title": "DEX Volume",
+        "widgets": [
+          {
+            "type": "chart",
+            "query": "01_dex_volume_by_project",
+            "chart_type": "area",
+            "stacked": true,
+            "x": "day", "y": "volume_usd", "group_by": "project",
+            "title": "Daily DEX Volume by Project",
+            "width": 16, "height": 6
+          },
+          {
+            "type": "chart",
+            "query": "02_dex_market_share",
+            "chart_type": "pie",
+            "label": "project", "value": "pct_share",
+            "title": "DEX Market Share",
+            "width": 8, "height": 6
+          }
+        ]
+      },
+      {
+        "row": 3,
+        "title": "Tokens",
+        "widgets": [
+          {
+            "type": "chart",
+            "query": "03_top_tokens_by_volume",
+            "chart_type": "bar",
+            "x": "token", "y": "volume_usd",
+            "title": "Top Tokens by DEX Volume",
+            "width": 12, "height": 6
+          },
+          {
+            "type": "table",
+            "query": "03_top_tokens_by_volume",
+            "title": "Top Tokens (detail)",
+            "columns": ["token", "mint", "volume_usd", "trade_count"],
+            "width": 12, "height": 6
+          }
+        ]
+      },
+      {
+        "row": 4,
+        "title": "TVL",
+        "widgets": [
+          {
+            "type": "chart",
+            "query": "05_solana_tvl_total",
+            "chart_type": "area",
+            "x": "day", "y": "tvl_usd",
+            "title": "Solana Total TVL",
+            "width": 12, "height": 6
+          },
+          {
+            "type": "chart",
+            "query": "04_solana_tvl_trends",
+            "chart_type": "line",
+            "x": "day", "y": "tvl_usd", "group_by": "protocol",
+            "title": "TVL by Protocol",
+            "width": 12, "height": 6
+          }
+        ]
+      },
+      {
+        "row": 5,
+        "title": "NFT Marketplaces",
+        "widgets": [
+          {
+            "type": "chart",
+            "query": "06_nft_marketplace_volume",
+            "chart_type": "bar",
+            "stacked": true,
+            "x": "day", "y": "volume_usd", "group_by": "project",
+            "title": "NFT Marketplace Volume (USD)",
+            "width": 16, "height": 6
+          },
+          {
+            "type": "chart",
+            "query": "07_nft_market_share",
+            "chart_type": "pie",
+            "label": "project", "value": "pct_share",
+            "title": "NFT Marketplace Share",
+            "width": 8, "height": 6
+          }
+        ]
+      },
+      {
+        "row": 6,
+        "title": "Wallet Activity",
+        "widgets": [
+          {
+            "type": "chart",
+            "query": "08_wallet_activity_daily",
+            "chart_type": "line",
+            "x": "day", "y": "daily_active_wallets",
+            "title": "Daily Active Wallets (all txns)",
+            "width": 12, "height": 6
+          },
+          {
+            "type": "chart",
+            "query": "09_defi_active_wallets",
+            "chart_type": "line",
+            "x": "day", "y": ["dex_active_wallets", "active_wallets_7d_ma"],
+            "title": "DEX-Active Wallets (with 7d MA)",
+            "width": 12, "height": 6
+          },
+          {
+            "type": "chart",
+            "query": "10_new_wallets_cohort",
+            "chart_type": "bar",
+            "x": "day", "y": "new_traders",
+            "title": "New DEX Traders per Day",
+            "width": 24, "height": 5
+          }
+        ]
+      }
+    ]
+  }
+}
